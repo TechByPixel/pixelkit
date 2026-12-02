@@ -28,6 +28,38 @@ const { image, palette } = convert(imageData, { height: 128, colours: 32 });
 
 See the [package README](packages/pixelkit/README.md) for every option, the building blocks, how the algorithm works and its limits.
 
+## More examples
+
+The same comparison on seven more AI-generated test pictures from `apps/benchmark/public/inputs`: the source (0), a classic resize-and-reduce filter (1) and PixelKit 0.1.0 with its default settings (2), each 128 px tall with 32 colours, shown at 3×. They are visual comparisons only; the numbers in the package README come from the character and weapon pictures.
+
+### Where PixelKit helps
+
+![A knight in flat vector style (0), the classic filter (1) and PixelKit (2)](docs/images/example-knight-flat-vector.png)
+
+*Flat vector style: the filter blurs the dark outlines into grey, while PixelKit keeps flat fills and solid outlines.*
+
+![A 3D-rendered treasure chest (0), the classic filter (1) and PixelKit (2)](docs/images/example-treasure-chest-3d.png)
+
+*3D render: PixelKit keeps the gold trim crisper and the highlights brighter. The small red gem is lost in both versions.*
+
+![A glass potion bottle (0), the classic filter (1) and PixelKit (2)](docs/images/example-potion-glass.png)
+
+*Glass: the highlights on the bottle stay sharper.*
+
+### Where it still falls short
+
+![A photograph of a red sneaker (0), the classic filter (1) and PixelKit (2), stacked from top to bottom](docs/images/example-sneaker-photo.png)
+
+*Photograph: PixelKit turns the canvas texture into speckled noise, while the filter's averaging gives a smoother fill. Photographs are not what PixelKit is tuned for yet.*
+
+![A bow with a thin string (0), the classic filter (1) and PixelKit (2)](docs/images/example-bow-thin-string.png) ![A staff with thin hanging chains (0), the classic filter (1) and PixelKit (2)](docs/images/example-staff-with-chains.png)
+
+*Thin lines: the bowstring is 2–3 px wide in the source, about a fifth of an output pixel at this size, and disappears in both versions; the chains on the staff break into loose dots.*
+
+![A fire spirit with a soft glow (0), the classic filter (1) and PixelKit (2)](docs/images/example-fire-spirit-glow.png)
+
+*Soft glow: the semi-transparent aura becomes a solid pale ring around the creature in both versions.*
+
 ## Repository layout
 
 ```text
