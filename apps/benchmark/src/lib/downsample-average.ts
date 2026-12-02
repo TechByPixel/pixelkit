@@ -8,7 +8,8 @@
 
 import { cellCoverage, COVERAGE_VISIBLE, type CellGrid } from "@techbypixel/pixelkit";
 import { createOutput, setPixel } from "./cell-output.ts";
-import { linearToSrgbByte, SRGB_TO_LINEAR } from "@techbypixel/pixelkit";
+import { linearToSrgbByte } from "@techbypixel/pixelkit";
+import { SRGB_TO_LINEAR } from "./srgb-linear-table.ts";
 import type { Raster } from "@techbypixel/pixelkit";
 
 const BYTE_AS_IS = Float32Array.from({ length: 256 }, (_, v) => v);

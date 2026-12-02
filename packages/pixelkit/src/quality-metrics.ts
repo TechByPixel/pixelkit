@@ -2,7 +2,7 @@
 // good it looks: a flat blob with no detail scores perfectly. Read them next to the image, never instead of it.
 
 import { labelComponents } from "./connected-components.ts";
-import type { Raster } from "./raster.ts";
+import type { RgbaImage } from "./raster.ts";
 
 export interface QualityMetrics {
   /** Distinct colours among the visible pixels. */
@@ -23,7 +23,7 @@ export interface QualityMetrics {
 const TINY_CLUSTER = 2;
 
 /** Countable properties of a finished sprite. */
-export function measureQuality(image: Raster): QualityMetrics {
+export function measureQuality(image: RgbaImage): QualityMetrics {
   const { width, height, data } = image;
   const total = width * height;
   // One number per pixel: the packed colour for fully opaque pixels, -1 for everything else.

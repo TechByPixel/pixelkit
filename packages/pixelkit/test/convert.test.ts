@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { convert, CONVERT_DEFAULTS, type ConvertOptions } from "../src/convert.ts";
+import { convert, CONVERT_DEFAULTS, MAX_FRAME_SIDE, type ConvertOptions } from "../src/convert.ts";
 import { paint, sampleSource } from "./test-images.ts";
 
 const source = sampleSource();
@@ -58,8 +58,54 @@ describe("convert", () => {
   });
 
   it("leaves more tiny clusters when cleanup is off", () => {
-    expect(run({ cleanup: false }).metrics.tinyClusterPct).toBeGreaterThanOrEqual(run().metrics.tinyClusterPct);
+    expect(run({ cleanup: false }).metrics.tinyClusterPct).toBeGreaterThan(run().metrics.tinyClusterPct);
     expect(Array.from(run({ cleanup: true }).image.data)).toEqual(Array.from(run().image.data));
+  });
+
+  it("reads a Uint8Array view that starts part-way into its buffer", () => {
+    const padded = new Uint8Array(source.data.length + 16);
+    padded.set(source.data, 16);
+    const view = new Uint8Array(padded.buffer, 16, source.data.length);
+    expect(Array.from(convert({ width: source.width, height: source.height, data: view }, { height: 48 }).image.data)).toEqual(Array.from(run().image.data));
+  });
+
+  it("keeps a fixed palette in the caller's order, duplicates included", () => {
+    const palette = ["#f4f4f4", "#1a1c2c", "#b13e53", "#1a1c2c", "#3b5dc9"];
+    const result = run({ palette });
+    expect(result.palette).toEqual(palette);
+    for (let i = 0; i < result.indexed.indices.length; i++) expect(result.indexed.indices[i]).not.toBe(3); // the later duplicate never wins a tie
+  });
+
+  it("does not add the outline colour again when the palette already has it", () => {
+    const palette = ["#1a1c2c", "#b13e53", "#ef7d57"];
+    expect(run({ palette, outline: { colour: "#1A1C2C" } }).palette).toEqual(palette);
+    expect(run({ palette, outline: { colour: "#000000" } }).palette).toEqual([...palette, "#000000"]);
+  });
+
+  it("refuses a frame larger than MAX_FRAME_SIDE before doing the work", () => {
+    expect(MAX_FRAME_SIDE).toBe(1024);
+    expect(() => run({ height: 1025 })).toThrow(RangeError);
+    const thinLine = paint(2000, 1, () => [200, 40, 40]);
+    expect(() => convert(thinLine, { height: 64 })).toThrow(/limit is 1024 px/);
+  });
+
+  it("suggests the right name for an unknown option", () => {
+    expect(() => run({ colors: 8 } as Partial<ConvertOptions>)).toThrow(/Unknown option "colors"\. Did you mean "colours"\?/);
+    expect(() => run({ heigth: 48 } as Partial<ConvertOptions>)).toThrow(/Did you mean "height"\?/);
+    expect(() => run({ cleanup: { contast: 0.2 } } as Partial<ConvertOptions>)).toThrow(/Unknown cleanup option "contast"\. Did you mean "contrast"\?/);
+    expect(() => run({ outline: { color: "#000000" } } as unknown as Partial<ConvertOptions>)).toThrow(/Did you mean "colour"\?/);
+  });
+
+  it("names the option and the value in error messages", () => {
+    expect(() => run({ height: "64" as unknown as number })).toThrow('height must be a whole number, got "64" (a string).');
+    expect(() => run({ outline: true as unknown as false })).toThrow(/outline must be false or \{ colour/);
+    expect(() => run({ palette: ["#000000", "red"] })).toThrow(/palette\[1\] must be a colour/);
+    expect(() => run({ cleanup: null as unknown as boolean })).toThrow(/cleanup must be true, false or/);
+  });
+
+  it("freezes its defaults", () => {
+    expect(Object.isFrozen(CONVERT_DEFAULTS)).toBe(true);
+    expect(Object.isFrozen(CONVERT_DEFAULTS.cleanup)).toBe(true);
   });
 
   it("changes the result when ordered dithering is on", () => {

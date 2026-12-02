@@ -3,7 +3,7 @@
 // Most callers need only `convert()`. The building blocks below are the same functions `convert()` is made
 // of, for callers who want to run the steps themselves (for example to keep one palette for many images).
 
-export { convert, CONVERT_DEFAULTS, type ConvertOptions, type ConvertResult, type RgbaImage } from "./convert.ts";
+export { convert, CONVERT_DEFAULTS, MAX_FRAME_SIDE, type ConvertOptions, type ConvertResult } from "./convert.ts";
 
 // Building blocks, in pipeline order.
 export { frameSubject, FRAME_MARGIN, type FrameSettings, type FramedSubject } from "./subject-framing.ts";
@@ -16,7 +16,7 @@ export { addOuterOutline } from "./outer-outline.ts";
 export { measureQuality, type QualityMetrics } from "./quality-metrics.ts";
 
 // Images and palettes.
-export { createRaster, renderIndexed, TRANSPARENT, VISIBLE_ALPHA, type IndexedImage, type Palette, type Raster } from "./raster.ts";
+export { createRaster, renderIndexed, TRANSPARENT, VISIBLE_ALPHA, type IndexedImage, type Palette, type Raster, type RgbaImage } from "./raster.ts";
 export { paletteToHex, parseHex } from "./hex-colours.ts";
 
 // Colour maths.
@@ -31,7 +31,7 @@ export {
   paletteFromLab,
   paletteFromRgb,
   rasterToOklab,
-  SRGB_TO_LINEAR,
+  srgbToLinear,
   srgbToOklab,
   type ColourSpace,
 } from "./oklab-colour.ts";

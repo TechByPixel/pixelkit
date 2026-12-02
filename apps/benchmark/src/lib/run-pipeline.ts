@@ -69,7 +69,7 @@ export function runPipeline(framed: FramedSubject, paletteSettings: PaletteSetti
     mark = now;
   };
 
-  let analysis = framed.analysis;
+  let analysis: Raster = framed.analysis;
   if (config.downsample.outlineExpand > 0) analysis = expandOutlines(analysis, framed.factor, config.downsample.outlineExpand);
   lap("expand");
   const grid: CellGrid = { analysis, factor: framed.factor, outWidth: framed.outWidth, outHeight: framed.outHeight };

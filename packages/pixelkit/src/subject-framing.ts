@@ -3,7 +3,7 @@
 // to a square cell of factor × factor analysis pixels, whatever the size of the source was.
 
 import { linearToSrgbByte, SRGB_TO_LINEAR } from "./oklab-colour.ts";
-import { createRaster, VISIBLE_ALPHA, type Raster } from "./raster.ts";
+import { createRaster, VISIBLE_ALPHA, type Raster, type RgbaImage } from "./raster.ts";
 
 /** Transparent pixels kept around the subject in the output frame, so an outline has room. */
 export const FRAME_MARGIN = 2;
@@ -13,11 +13,13 @@ export interface FrameSettings {
   targetHeight: number;
   /** Analysis pixels per output pixel side. Lowered automatically when the source has fewer pixels than that. */
   analysisFactor: number;
+  /** Largest frame width or height allowed; a larger frame throws a RangeError before any memory is taken. */
+  maxSide?: number;
 }
 
 export interface FramedSubject {
   /** The subject at analysis resolution: (outWidth × factor) by (outHeight × factor), straight alpha. */
-  analysis: Raster;
+  analysis: Raster<ArrayBuffer>;
   /** Analysis pixels per output pixel side. */
   factor: number;
   outWidth: number;
@@ -32,7 +34,7 @@ interface Box {
 }
 
 /** Box around the visible pixels (x1 and y1 exclusive); the whole image when nothing is visible. */
-export function subjectBox(source: Raster): Box {
+export function subjectBox(source: RgbaImage): Box {
   const { width, height, data } = source;
   let x0 = width, y0 = height, x1 = 0, y1 = 0;
   for (let y = 0; y < height; y++)
@@ -81,7 +83,7 @@ function resampleAxis(src: Float32Array, srcStride: number, srcStep: number, sta
 }
 
 /** Cut out the subject and resample it to analysis resolution. */
-export function frameSubject(source: Raster, settings: FrameSettings): FramedSubject {
+export function frameSubject(source: RgbaImage, settings: FrameSettings): FramedSubject {
   const box = subjectBox(source);
   const boxW = box.x1 - box.x0;
   const boxH = box.y1 - box.y0;
@@ -89,6 +91,11 @@ export function frameSubject(source: Raster, settings: FrameSettings): FramedSub
   const innerH = outHeight - FRAME_MARGIN * 2;
   const innerW = Math.max(1, Math.round((boxW * innerH) / boxH));
   const outWidth = innerW + FRAME_MARGIN * 2;
+  if (settings.maxSide !== undefined && (outWidth > settings.maxSide || outHeight > settings.maxSide))
+    throw new RangeError(
+      `The frame would be ${outWidth}×${outHeight} px; the limit is ${settings.maxSide} px per side. ` +
+        `Use a smaller height, or crop the picture if the subject is very wide.`,
+    );
   // Never ask for more analysis pixels than the source has: that would only blur it.
   const factor = Math.max(1, Math.min(Math.round(settings.analysisFactor), Math.floor(boxH / innerH)));
   const aw = innerW * factor;

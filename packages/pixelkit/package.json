@@ -48,7 +48,14 @@
     "prepack": "pnpm run build"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
   },
   "devDependencies": {
     "typescript": "7.0.2",

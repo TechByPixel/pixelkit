@@ -1,7 +1,8 @@
 // Drawing helpers for the benchmark's contact sheets: whole-number enlargement, a smooth reduction for the
 // source reference, pasting with transparency, and a tiny digit font so each panel carries its number.
 
-import { linearToSrgbByte, SRGB_TO_LINEAR } from "@techbypixel/pixelkit";
+import { linearToSrgbByte } from "@techbypixel/pixelkit";
+import { SRGB_TO_LINEAR } from "../src/lib/srgb-linear-table.ts";
 import { createRaster, type Raster } from "@techbypixel/pixelkit";
 
 /** Enlarge by a whole factor, every pixel becoming a square block. */

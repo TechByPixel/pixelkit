@@ -1,16 +1,21 @@
 // Colour maths: sRGB bytes ↔ linear light ↔ OKLab (Björn Ottosson, 2020), palettes in both forms, and
 // nearest-colour search. Averaging coverage happens in linear light; clustering and matching in OKLab.
 
-import type { Palette, Raster } from "./raster.ts";
+import type { Palette, RgbaImage } from "./raster.ts";
 
 /** The colour space in which a pixel is matched to its nearest palette colour. */
 export type ColourSpace = "oklab" | "rgb";
 
-/** sRGB byte (0–255) → linear light (0–1). */
+/** sRGB byte (0–255) → linear light (0–1), as a lookup table. Internal: callers use srgbToLinear(). */
 export const SRGB_TO_LINEAR: Float32Array = Float32Array.from({ length: 256 }, (_, v) => {
   const c = v / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 });
+
+/** sRGB byte (0–255) → linear light (0–1). */
+export function srgbToLinear(byte: number): number {
+  return SRGB_TO_LINEAR[byte];
+}
 
 /** Linear light (any value, clamped to 0–1) → sRGB byte. */
 export function linearToSrgbByte(v: number): number {
@@ -55,7 +60,7 @@ export function oklabToSrgb(L: number, a: number, b: number, out: Uint8Array | U
 }
 
 /** OKLab of every pixel of a raster, 3 values per pixel. Fully transparent pixels are left at 0. */
-export function rasterToOklab(r: Raster): Float32Array {
+export function rasterToOklab(r: RgbaImage): Float32Array {
   const lab = new Float32Array(r.width * r.height * 3);
   const d = r.data;
   for (let i = 0, p = 0; p < d.length; i += 3, p += 4) {
@@ -65,19 +70,23 @@ export function rasterToOklab(r: Raster): Float32Array {
   return lab;
 }
 
-/** A palette from sRGB bytes (3 per colour): duplicates removed, sorted dark to light. */
-export function paletteFromRgb(rgb: Uint8Array | number[]): Palette {
+/**
+ * A palette from sRGB bytes (3 per colour). By default duplicates are removed and the colours are sorted dark
+ * to light; with `keepOrder` every entry is kept, duplicates included, in the order given, so palette index i
+ * is the caller's colour i.
+ */
+export function paletteFromRgb(rgb: ArrayLike<number>, options: { keepOrder?: boolean } = {}): Palette {
   const seen = new Set<number>();
   const colours: { key: number; lab: number[] }[] = [];
   for (let i = 0; i + 2 < rgb.length; i += 3) {
     const key = (rgb[i] << 16) | (rgb[i + 1] << 8) | rgb[i + 2];
-    if (seen.has(key)) continue;
+    if (!options.keepOrder && seen.has(key)) continue;
     seen.add(key);
     const lab = [0, 0, 0];
     srgbToOklab(rgb[i], rgb[i + 1], rgb[i + 2], lab, 0);
     colours.push({ key, lab });
   }
-  colours.sort((p, q) => p.lab[0] - q.lab[0] || p.key - q.key);
+  if (!options.keepOrder) colours.sort((p, q) => p.lab[0] - q.lab[0] || p.key - q.key);
   const out: Palette = { size: colours.length, rgb: new Uint8Array(colours.length * 3), lab: new Float32Array(colours.length * 3) };
   colours.forEach((c, i) => {
     out.rgb[i * 3] = c.key >> 16;

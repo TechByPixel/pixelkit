@@ -35,6 +35,13 @@ describe("OKLab", () => {
     expect(Array.from(p.rgb)).toEqual([0, 0, 0, 90, 90, 90, 255, 255, 255]);
     expect(nearestLab(p, 1, 0, 0)).toBe(2);
   });
+
+  it("keeps every entry in the given order when asked", () => {
+    const p = paletteFromRgb([255, 255, 255, 0, 0, 0, 255, 255, 255], { keepOrder: true });
+    expect(p.size).toBe(3);
+    expect(Array.from(p.rgb)).toEqual([255, 255, 255, 0, 0, 0, 255, 255, 255]);
+    expect(nearestLab(p, 1, 0, 0)).toBe(0); // ties go to the first of the duplicates
+  });
 });
 
 describe("quantizeOklab", () => {

@@ -6,7 +6,7 @@
 // optimal cut over cumulative moments. Each histogram bin weighs as many pixels as it holds.
 
 import { paletteFromLab, srgbToOklab } from "./oklab-colour.ts";
-import { VISIBLE_ALPHA, type Palette, type Raster } from "./raster.ts";
+import { VISIBLE_ALPHA, type Palette, type RgbaImage } from "./raster.ts";
 
 const BINS = 32 * 32 * 32; // 5 bits per sRGB channel
 const MAX_PASSES = 24;
@@ -19,7 +19,7 @@ interface Points {
 }
 
 /** One point per non-empty histogram bin, in bin order. */
-function histogramPoints(r: Raster): Points {
+function histogramPoints(r: RgbaImage): Points {
   const count = new Uint32Array(BINS);
   const sum = new Float64Array(BINS * 3);
   const lab = [0, 0, 0];
@@ -141,7 +141,7 @@ function refine(pts: Points, centres: Float32Array): void {
  * Up to `colours` palette colours for the visible pixels (alpha ≥ 128) of a raster, clustered in OKLab.
  * The palette is sorted dark to light. Fewer colours come back when the image has fewer distinct ones.
  */
-export function quantizeOklab(r: Raster, colours: number): Palette {
+export function quantizeOklab(r: RgbaImage, colours: number): Palette {
   const pts = histogramPoints(r);
   if (pts.n === 0) return paletteFromLab([]);
   const centres = varianceCut(pts, Math.max(1, Math.min(colours, pts.n)));

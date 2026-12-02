@@ -4,7 +4,8 @@
 //     when it is close in colour to it. A lone pixel that contrasts strongly (an eye glint, a gem, a
 //     weapon tip) is kept: noise is low-contrast, intended detail is not.
 //  3. Tiny clusters: a cluster of very few pixels that barely differs from a touching colour joins it.
-// Parts 2 and 3 repeat until nothing changes, so running cleanup twice gives the same image as once.
+// Parts 2 and 3 repeat until nothing changes or MAX_PASSES is reached. On ordinary images a second run
+// changes nothing; a contrived image can still change after the last pass.
 
 import { labelComponents } from "./connected-components.ts";
 import { paletteDistance } from "./oklab-colour.ts";

@@ -11,7 +11,6 @@ import {
   nearestLab,
   nearestRgb,
   orderedThreshold,
-  SRGB_TO_LINEAR,
   srgbToOklab,
   TRANSPARENT,
   VISIBLE_ALPHA,
@@ -20,6 +19,7 @@ import {
   type Palette,
   type Raster,
 } from "@techbypixel/pixelkit";
+import { SRGB_TO_LINEAR } from "./srgb-linear-table.ts";
 import type { DitherMode, DitherSettings } from "./pipeline-config.ts";
 
 /** Ordered-dither threshold (0–1) for a pixel position, or null when the mode is not an ordered one. */

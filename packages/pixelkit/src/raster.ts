@@ -11,6 +11,13 @@ export interface Raster<Buffer extends ArrayBufferLike = ArrayBufferLike> {
   data: Uint8ClampedArray<Buffer>;
 }
 
+/** Any RGBA image the functions only read: straight alpha, 4 bytes per pixel row by row. ImageData fits. */
+export interface RgbaImage {
+  readonly width: number;
+  readonly height: number;
+  readonly data: Uint8ClampedArray | Uint8Array;
+}
+
 /** A pixel counts as visible from this alpha upward. Sprites end up with alpha 0 or 255 only. */
 export const VISIBLE_ALPHA = 128;
 
