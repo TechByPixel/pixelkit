@@ -14,7 +14,7 @@ PixelKit is an open-source toolkit for turning high-detail images into pixel art
 
 | Package | What it does | Status |
 |---|---|---|
-| [`@techbypixel/pixelkit`](packages/pixelkit) | Image-to-pixel-art conversion: palette-first voting in OKLab, cleanup, optional outline and ordered dithering | 0.1.0, not yet published to npm |
+| [`@techbypixel/pixelkit`](packages/pixelkit) | Image-to-pixel-art conversion: palette-first voting in OKLab, cleanup, optional outline and ordered dithering | [0.1.0 on npm](https://www.npmjs.com/package/@techbypixel/pixelkit) |
 
 The first release does one thing: conversion. More tools (editing, palettes, sprite sheets, export to game engines) will follow only once the conversion quality has been proven on more kinds of pictures.
 
