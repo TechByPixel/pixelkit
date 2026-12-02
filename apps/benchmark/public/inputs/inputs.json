@@ -98,5 +98,75 @@
     "height": 610,
     "targetHeight": 128,
     "colours": 64
+  },
+  {
+    "id": "knight-flat-vector",
+    "file": "knight-flat-vector.png",
+    "label": "Knight, flat vector art (AI image, 1024×1536)",
+    "kind": "character",
+    "width": 1024,
+    "height": 1536,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "fire-spirit-glow",
+    "file": "fire-spirit-glow.png",
+    "label": "Fire spirit with soft glow (AI image, 1254×1254)",
+    "kind": "character",
+    "width": 1254,
+    "height": 1254,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "sneaker-photo",
+    "file": "sneaker-photo.png",
+    "label": "Sneaker, photographic (AI image, 1536×1024)",
+    "kind": "item",
+    "width": 1536,
+    "height": 1024,
+    "targetHeight": 64,
+    "colours": 24
+  },
+  {
+    "id": "treasure-chest-3d",
+    "file": "treasure-chest-3d.png",
+    "label": "Treasure chest, 3D render (AI image, 1254×1254)",
+    "kind": "item",
+    "width": 1254,
+    "height": 1254,
+    "targetHeight": 64,
+    "colours": 24
+  },
+  {
+    "id": "bow-thin-string",
+    "file": "bow-thin-string.png",
+    "label": "Bow with a 2–3 px string (AI image, 1024×1536)",
+    "kind": "item",
+    "width": 1024,
+    "height": 1536,
+    "targetHeight": 64,
+    "colours": 24
+  },
+  {
+    "id": "staff-with-chains",
+    "file": "staff-with-chains.png",
+    "label": "Staff with thin chains (AI image, 1024×1536)",
+    "kind": "item",
+    "width": 1024,
+    "height": 1536,
+    "targetHeight": 64,
+    "colours": 24
+  },
+  {
+    "id": "potion-glass",
+    "file": "potion-glass.png",
+    "label": "Glass potion bottle (AI image, 1024×1536)",
+    "kind": "item",
+    "width": 1024,
+    "height": 1536,
+    "targetHeight": 64,
+    "colours": 24
   }
 ]
