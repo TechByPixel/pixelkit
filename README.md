@@ -60,7 +60,7 @@ During development the benchmark resolves `@techbypixel/pixelkit` to the library
 
 The page shows a source picture and the result of each pipeline side by side, at native size and enlarged, and lets you change the frame height, palette, quantizer, downsampling method, dithering, outline and cleanup. You can drop in any picture of your own; it never leaves the browser.
 
-The fixed set of test pictures in `apps/benchmark/public/inputs` belongs to the project owner and is used here for testing only.
+The fixed set of test pictures in `apps/benchmark/public/inputs` is part of the repository and covered by the same MIT licence as the code, so you can use it for your own comparisons.
 
 ## Contributing
 
