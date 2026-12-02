@@ -18,7 +18,7 @@ function errorText(error: unknown): string {
 
 async function start(app: HTMLElement): Promise<void> {
   const inputs = await fetchInputList();
-  if (inputs.length === 0) throw new Error("inputs.json không có ảnh nào");
+  if (inputs.length === 0) throw new Error("inputs.json lists no images");
 
   const settings = defaultSharedSettings();
   settings.imageId = inputs[0].id;
@@ -73,7 +73,7 @@ async function start(app: HTMLElement): Promise<void> {
     const imageId = settings.imageId;
     const source = sources.get(imageId);
     if (!source) {
-      sourceCard.showError(`Không tìm thấy ảnh ${imageId}`);
+      sourceCard.showError(`Image ${imageId} not found`);
       return;
     }
     const enabled = cards.filter((card) => card.isEnabled());
@@ -84,7 +84,7 @@ async function start(app: HTMLElement): Promise<void> {
     } catch (error) {
       if (client.isLatest(runId)) {
         clearBusy();
-        sourceCard.showError(`Không đọc được ảnh: ${errorText(error)}`);
+        sourceCard.showError(`Could not read the image: ${errorText(error)}`);
       }
       return;
     }
@@ -134,7 +134,7 @@ if (app) {
     const message = document.createElement("p");
     message.className = "card-error";
     message.setAttribute("role", "alert");
-    message.textContent = `Không khởi động được trang: ${errorText(error)}`;
+    message.textContent = `The page could not start: ${errorText(error)}`;
     app.replaceChildren(message);
   });
 }

@@ -37,9 +37,9 @@ export class ConversionWorkerClient {
     this.worker.addEventListener("message", (event: MessageEvent<unknown>) => this.receive(event.data));
     this.worker.addEventListener("error", (event) => {
       event.preventDefault();
-      this.handlers.onWorkerFailure(event.message || "Worker gặp lỗi không rõ");
+      this.handlers.onWorkerFailure(event.message || "The worker failed with an unknown error");
     });
-    this.worker.addEventListener("messageerror", () => this.handlers.onWorkerFailure("Không đọc được tin nhắn từ worker"));
+    this.worker.addEventListener("messageerror", () => this.handlers.onWorkerFailure("Could not read a message from the worker"));
   }
 
   /** Reserves a new run id; responses to any earlier run are ignored from now on. */
@@ -72,7 +72,7 @@ export class ConversionWorkerClient {
 
   private receive(data: unknown): void {
     if (!isWorkerResponse(data)) {
-      this.handlers.onWorkerFailure("Worker gửi tin nhắn không đúng giao thức");
+      this.handlers.onWorkerFailure("The worker sent a message outside the protocol");
       return;
     }
     if (!this.isLatest(data.runId)) return;

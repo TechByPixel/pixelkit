@@ -1,4 +1,4 @@
-// The "Thiết lập chung" panel: image choice, frame and palette settings, view settings, and the overrides
+// The "Shared settings" panel: image choice, frame and palette settings, view settings, and the overrides
 // that apply to every pipeline. Controls write into the shared `settings` object and report what changed.
 
 import { ANALYSIS_FACTORS } from "../lib/pipeline-config.ts";
@@ -23,9 +23,9 @@ export interface SharedSettingsPanel {
 }
 
 const BACKGROUNDS: { value: ViewBackground; label: string }[] = [
-  { value: "dark", label: "Tối" },
-  { value: "light", label: "Sáng" },
-  { value: "checker", label: "Ô caro" },
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "checker", label: "Checkerboard" },
 ];
 
 export function createSharedSettingsPanel(
@@ -34,7 +34,7 @@ export function createSharedSettingsPanel(
   callbacks: SharedPanelCallbacks,
 ): SharedSettingsPanel {
   const targetHeight = createRange({
-    label: "Chiều cao khung (px)",
+    label: "Frame height (px)",
     min: 16,
     max: 256,
     step: 1,
@@ -46,7 +46,7 @@ export function createSharedSettingsPanel(
     },
   });
   const colours = createRange({
-    label: "Số màu",
+    label: "Colours",
     min: 4,
     max: 128,
     step: 1,
@@ -69,7 +69,7 @@ export function createSharedSettingsPanel(
   };
 
   const image = createSelect(
-    "Ảnh",
+    "Image",
     inputs.map((input) => ({ value: input.id, label: input.label })),
     settings.imageId,
     (value) => {
@@ -94,13 +94,13 @@ export function createSharedSettingsPanel(
   const fileButton = document.createElement("label");
   fileButton.htmlFor = fileId;
   fileButton.className = "button";
-  fileButton.textContent = "Mở tệp ảnh…";
+  fileButton.textContent = "Open image file…";
   // A <label> is not focusable by itself; the visually hidden input keeps keyboard access and focus styles.
   image.field.querySelector(".field-controls")?.append(fileInput, fileButton);
 
   const palette = createSelect(
     "Palette",
-    [{ value: "", label: "Tự dựng từ ảnh" }, ...PRESET_PALETTES.map((p) => ({ value: p.id, label: p.name }))],
+    [{ value: "", label: "Built from the image" }, ...PRESET_PALETTES.map((p) => ({ value: p.id, label: p.name }))],
     settings.presetId ?? "",
     (value) => {
       settings.presetId = value === "" ? null : value;
@@ -111,7 +111,7 @@ export function createSharedSettingsPanel(
   colours.setDisabled(settings.presetId !== null);
 
   const factor = createSelect(
-    "Hệ số phân tích K",
+    "Analysis factor K",
     ANALYSIS_FACTORS.map((k) => ({ value: String(k), label: String(k) })),
     String(settings.analysisFactor),
     (value) => {
@@ -120,7 +120,7 @@ export function createSharedSettingsPanel(
     },
   );
   const zoom = createSelect(
-    "Mức phóng",
+    "Zoom",
     ZOOM_LEVELS.map((z) => ({ value: String(z), label: `×${z}` })),
     String(settings.zoom),
     (value) => {
@@ -128,7 +128,7 @@ export function createSharedSettingsPanel(
       callbacks.onViewChange();
     },
   );
-  const background = createSelect("Nền xem", BACKGROUNDS, settings.background, (value) => {
+  const background = createSelect("Background", BACKGROUNDS, settings.background, (value) => {
     settings.background = BACKGROUNDS.find((b) => b.value === value)?.value ?? "dark";
     callbacks.onViewChange();
   });
@@ -136,7 +136,7 @@ export function createSharedSettingsPanel(
   const root = document.createElement("aside");
   root.className = "settings-panel";
   const heading = document.createElement("h2");
-  heading.textContent = "Thiết lập chung";
+  heading.textContent = "Shared settings";
   root.append(
     heading,
     image.field,

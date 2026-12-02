@@ -1,6 +1,5 @@
 // What a pipeline is, as plain JSON-compatible data: which downsampling method, which quantizer, and the
 // dither, cleanup and outline settings. The nine presets below are the pipelines the benchmark compares.
-// Labels are in Vietnamese because the benchmark page is read by the project owner.
 
 export type DownsampleMethod =
   | "nearest"
@@ -78,33 +77,33 @@ export interface Choice<T extends string> {
 }
 
 export const DOWNSAMPLE_METHODS: Choice<DownsampleMethod>[] = [
-  { id: "nearest", label: "Nearest (điểm ở tâm ô)" },
-  { id: "cell-median", label: "Trung vị từng kênh trong ô" },
-  { id: "box-srgb", label: "Trung bình ô (sRGB)" },
-  { id: "box-linear", label: "Trung bình ô (ánh sáng tuyến tính)" },
-  { id: "dpid", label: "DPID (trung bình có trọng số chi tiết)" },
-  { id: "k-centroid", label: "K-centroid (cụm lớn nhất trong ô)" },
-  { id: "contrast-pick", label: "Chọn theo tương phản" },
-  { id: "palette-vote", label: "Palette trước + bỏ phiếu" },
+  { id: "nearest", label: "Nearest (centre sample)" },
+  { id: "cell-median", label: "Per-channel median" },
+  { id: "box-srgb", label: "Box average (sRGB)" },
+  { id: "box-linear", label: "Box average (linear light)" },
+  { id: "dpid", label: "DPID (detail-weighted average)" },
+  { id: "k-centroid", label: "K-centroid (largest cluster in the cell)" },
+  { id: "contrast-pick", label: "Contrast pick" },
+  { id: "palette-vote", label: "Palette first + vote" },
 ];
 
 export const QUANTIZERS: Choice<QuantizerId>[] = [
   { id: "median-cut-rgb", label: "Median cut (RGB)" },
-  { id: "median-cut-kmeans-rgb", label: "Median cut + k-means (RGB, của pixel-tools)" },
+  { id: "median-cut-kmeans-rgb", label: "Median cut + k-means (RGB, as in pixel-tools)" },
   { id: "kmeans-oklab", label: "K-means (OKLab)" },
 ];
 
 export const DITHER_MODES: Choice<DitherMode>[] = [
-  { id: "none", label: "Không dither" },
+  { id: "none", label: "No dither" },
   { id: "bayer-4", label: "Bayer 4×4" },
   { id: "bayer-8", label: "Bayer 8×8" },
   { id: "floyd-steinberg", label: "Floyd–Steinberg" },
 ];
 
 export const OUTLINE_MODES: Choice<OutlineMode>[] = [
-  { id: "none", label: "Không viền" },
-  { id: "outer", label: "Viền ngoài 1 px, một màu" },
-  { id: "selective", label: "Viền chọn lọc (màu tối hơn cùng hue)" },
+  { id: "none", label: "No outline" },
+  { id: "outer", label: "1-px outer outline, one colour" },
+  { id: "selective", label: "Selective outline (darker colour of the same hue)" },
 ];
 
 export const ANALYSIS_FACTORS = [4, 8, 12];
@@ -142,15 +141,15 @@ function preset(
  * they downsample. The page can switch cleanup on or off for all nine at once.
  */
 export const PIPELINE_PRESETS: PipelineConfig[] = [
-  preset("nearest", "1 · Nearest", "Lấy điểm ở tâm ô rồi gom màu. Baseline ngây thơ, không cleanup.", { method: "nearest" }, "kmeans-oklab", cleanupOff),
-  preset("pixel-tools-today", "2 · pixel-tools hiện tại", "Trung vị từng kênh trong ô, median cut + k-means trên RGB, không cleanup.", { method: "cell-median" }, "median-cut-kmeans-rgb", cleanupOff),
-  preset("classic-resize-quantize", "3 · Thu nhỏ + gom màu kinh điển", "Trung bình ô trong sRGB, median cut trên RGB, không cleanup. Cách của đa số bộ lọc.", { method: "box-srgb" }, "median-cut-rgb", cleanupOff),
-  preset("linear-average", "4 · Trung bình tuyến tính", "Trung bình ô trong ánh sáng tuyến tính, k-means OKLab, cleanup.", { method: "box-linear" }, "kmeans-oklab", cleanupOn),
-  preset("dpid", "5 · DPID", "Trung bình có trọng số chi tiết (λ = 1), k-means OKLab, cleanup.", { method: "dpid", detailPower: 1 }, "kmeans-oklab", cleanupOn),
-  preset("k-centroid", "6 · K-centroid", "K-means trong từng ô, lấy tâm cụm đông nhất, rồi k-means OKLab, cleanup.", { method: "k-centroid", centroids: 2 }, "kmeans-oklab", cleanupOn),
-  preset("expand-contrast-pick", "7 · Nới nét + chọn theo tương phản", "Nới nét tối và sáng, rồi lấy cực trị độ sáng khi ô lệch; cleanup. Viết lại từ ý tưởng PixelOE.", { method: "contrast-pick", outlineExpand: 0.5 }, "kmeans-oklab", cleanupOn),
-  preset("palette-vote", "8 · Palette trước + bỏ phiếu", "Palette dựng trên ảnh lớn, mỗi ô bỏ phiếu chọn một màu; cleanup.", { method: "palette-vote" }, "kmeans-oklab", cleanupOn),
-  preset("expand-palette-vote", "9 · Nới nét + bỏ phiếu", "Như pipeline 8, có nới nét trước khi bỏ phiếu.", { method: "palette-vote", outlineExpand: 0.5 }, "kmeans-oklab", cleanupOn),
+  preset("nearest", "1 · Nearest", "Centre sample of each cell, then a palette. Naive baseline, no cleanup.", { method: "nearest" }, "kmeans-oklab", cleanupOff),
+  preset("pixel-tools-today", "2 · pixel-tools today", "Per-channel median of each cell, median cut + k-means in RGB, no cleanup.", { method: "cell-median" }, "median-cut-kmeans-rgb", cleanupOff),
+  preset("classic-resize-quantize", "3 · Classic resize + quantize", "Box average in sRGB, median cut in RGB, no cleanup. What most pixelate filters do.", { method: "box-srgb" }, "median-cut-rgb", cleanupOff),
+  preset("linear-average", "4 · Linear average", "Box average in linear light, k-means in OKLab, cleanup.", { method: "box-linear" }, "kmeans-oklab", cleanupOn),
+  preset("dpid", "5 · DPID", "Detail-weighted average (λ = 1), k-means in OKLab, cleanup.", { method: "dpid", detailPower: 1 }, "kmeans-oklab", cleanupOn),
+  preset("k-centroid", "6 · K-centroid", "K-means inside each cell, centre of the largest cluster, then k-means in OKLab, cleanup.", { method: "k-centroid", centroids: 2 }, "kmeans-oklab", cleanupOn),
+  preset("expand-contrast-pick", "7 · Outline expansion + contrast pick", "Widens dark and light lines, then takes the lightness extreme of cells that lean one way; cleanup. Written from the idea of PixelOE.", { method: "contrast-pick", outlineExpand: 0.5 }, "kmeans-oklab", cleanupOn),
+  preset("palette-vote", "8 · Palette first + vote", "Palette built at full size, each cell votes for one colour; cleanup. Same pixels as convert().", { method: "palette-vote" }, "kmeans-oklab", cleanupOn),
+  preset("expand-palette-vote", "9 · Outline expansion + vote", "Like pipeline 8, with outline expansion before the vote.", { method: "palette-vote", outlineExpand: 0.5 }, "kmeans-oklab", cleanupOn),
 ];
 
 /** A deep copy, so the page can change one pipeline's settings without touching the preset. */

@@ -5,7 +5,7 @@ export function drawRgba(canvas: HTMLCanvasElement, width: number, height: numbe
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
-  if (!context) throw new Error("Trình duyệt không cấp được canvas 2D");
+  if (!context) throw new Error("The browser could not create a 2D canvas");
   context.putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
 }
 
@@ -14,7 +14,7 @@ export function copyCanvas(from: HTMLCanvasElement, to: HTMLCanvasElement): void
   to.width = from.width;
   to.height = from.height;
   const context = to.getContext("2d");
-  if (!context) throw new Error("Trình duyệt không cấp được canvas 2D");
+  if (!context) throw new Error("The browser could not create a 2D canvas");
   context.drawImage(from, 0, 0);
 }
 

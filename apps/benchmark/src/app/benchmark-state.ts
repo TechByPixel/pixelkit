@@ -25,7 +25,7 @@ export interface SharedSettings {
   analysisFactor: number;
   zoom: number;
   background: ViewBackground;
-  /** null = keep each pipeline's own value ("Theo preset"). */
+  /** null = keep each pipeline's own value ("Per preset"). */
   quantizer: QuantizerId | null;
   dither: DitherMode | null;
   outline: OutlineMode | null;

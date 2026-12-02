@@ -38,9 +38,9 @@ function isInputEntry(value: unknown): value is InputEntry {
 /** Loads and validates /inputs/inputs.json. Throws with a readable message on any problem. */
 export async function fetchInputList(): Promise<InputEntry[]> {
   const response = await fetch("/inputs/inputs.json");
-  if (!response.ok) throw new Error(`Không tải được inputs.json (HTTP ${response.status})`);
+  if (!response.ok) throw new Error(`Could not load inputs.json (HTTP ${response.status})`);
   const json: unknown = await response.json();
-  if (!Array.isArray(json) || !json.every(isInputEntry)) throw new Error("inputs.json không đúng định dạng");
+  if (!Array.isArray(json) || !json.every(isInputEntry)) throw new Error("inputs.json is not in the expected format");
   return json;
 }
 
@@ -52,7 +52,7 @@ export function fileImageId(file: File): string {
 async function sourceBlob(source: ImageSource): Promise<Blob> {
   if (source.kind === "file") return source.file;
   const response = await fetch(`/inputs/${encodeURIComponent(source.entry.file)}`);
-  if (!response.ok) throw new Error(`Không tải được ${source.entry.file} (HTTP ${response.status})`);
+  if (!response.ok) throw new Error(`Could not load ${source.entry.file} (HTTP ${response.status})`);
   return response.blob();
 }
 
@@ -65,7 +65,7 @@ export async function decodeImageSource(source: ImageSource): Promise<DecodedIma
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    if (!context) throw new Error("Trình duyệt không cấp được canvas 2D");
+    if (!context) throw new Error("The browser could not create a 2D canvas");
     context.drawImage(bitmap, 0, 0);
     const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height);
     return { width: pixels.width, height: pixels.height, data: pixels.data.buffer };

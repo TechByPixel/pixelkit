@@ -1,17 +1,17 @@
-// Controls in the shared panel that override settings of every pipeline: four "Theo preset"-able selects
+// Controls in the shared panel that override settings of every pipeline: four selects that can keep each pipeline's own value ("Per preset")
 // and four values that always replace the preset's.
 
 import { DITHER_MODES, OUTLINE_MODES, QUANTIZERS, type Choice } from "../lib/pipeline-config.ts";
 import type { SharedSettings } from "./benchmark-state.ts";
 import { createField, createRange, createSelect, nextControlId, type SelectOption } from "./form-controls.ts";
 
-const KEEP_PRESET: SelectOption = { value: "", label: "Theo preset" };
+const KEEP_PRESET: SelectOption = { value: "", label: "Per preset" };
 
 function choiceOptions<T extends string>(choices: Choice<T>[]): SelectOption[] {
   return [KEEP_PRESET, ...choices.map((c) => ({ value: c.id, label: c.label }))];
 }
 
-/** The choice with this id, or null for "Theo preset" (or an unknown value). */
+/** The choice with this id, or null for "Per preset" (or an unknown value). */
 function findChoice<T extends string>(choices: Choice<T>[], value: string): T | null {
   return choices.find((c) => c.id === value)?.id ?? null;
 }
@@ -26,18 +26,18 @@ export function createSharedOverrideControls(settings: SharedSettings, onChange:
     settings.dither = findChoice(DITHER_MODES, value);
     onChange();
   });
-  const outline = createSelect("Viền", choiceOptions(OUTLINE_MODES), "", (value) => {
+  const outline = createSelect("Outline", choiceOptions(OUTLINE_MODES), "", (value) => {
     settings.outline = findChoice(OUTLINE_MODES, value);
     onChange();
   });
-  const cleanupOptions = [KEEP_PRESET, { value: "on", label: "Bật" }, { value: "off", label: "Tắt" }];
+  const cleanupOptions = [KEEP_PRESET, { value: "on", label: "On" }, { value: "off", label: "Off" }];
   const cleanup = createSelect("Cleanup", cleanupOptions, "", (value) => {
     settings.cleanup = value === "on" ? true : value === "off" ? false : null;
     onChange();
   });
 
   const ditherStrength = createRange({
-    label: "Cường độ dither",
+    label: "Dither strength",
     min: 0,
     max: 1,
     step: 0.05,
@@ -49,7 +49,7 @@ export function createSharedOverrideControls(settings: SharedSettings, onChange:
     },
   });
   const cleanupContrast = createRange({
-    label: "Ngưỡng tương phản cleanup",
+    label: "Cleanup contrast threshold",
     min: 0.02,
     max: 0.3,
     step: 0.01,
@@ -61,7 +61,7 @@ export function createSharedOverrideControls(settings: SharedSettings, onChange:
     },
   });
   const maxCluster = createRange({
-    label: "Cỡ cụm tối đa",
+    label: "Max cluster size",
     min: 1,
     max: 4,
     step: 1,
@@ -90,6 +90,6 @@ export function createSharedOverrideControls(settings: SharedSettings, onChange:
     ditherStrength.field,
     cleanupContrast.field,
     maxCluster.field,
-    createField("Màu viền ngoài", colourId, colour),
+    createField("Outer outline colour", colourId, colour),
   ];
 }

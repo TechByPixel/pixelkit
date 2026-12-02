@@ -1,4 +1,4 @@
-// The "Ảnh gốc" card: the framed subject at analysis resolution, scaled smoothly to the output size × zoom.
+// The "Source" card: the framed subject at analysis resolution, scaled smoothly to the output size × zoom.
 
 import type { WorkerResponse } from "../worker/worker-protocol.ts";
 import { drawRgba, setDisplaySize } from "./pixel-canvas.ts";
@@ -19,7 +19,7 @@ export function createSourceImageCard(): SourceImageCard {
   root.className = "card source-card";
 
   const title = document.createElement("h2");
-  title.textContent = "Ảnh gốc";
+  title.textContent = "Source";
 
   const area = document.createElement("div");
   area.className = "image-area";
@@ -57,8 +57,8 @@ export function createSourceImageCard(): SourceImageCard {
       outHeight = message.outHeight;
       setZoom(zoom);
       info.textContent =
-        `Phân tích ${message.width}×${message.height} px · khung ${message.outWidth}×${message.outHeight} px · ` +
-        `K thực tế ${message.factor}`;
+        `Analysis ${message.width}×${message.height} px · frame ${message.outWidth}×${message.outHeight} px · ` +
+        `K used ${message.factor}`;
       showError(null);
     },
     setZoom,

@@ -111,7 +111,7 @@ export function createPipelineCard(preset: PipelineConfig, onChange: () => void)
       renderSwatches(message.paletteRgb);
       const m = message.metrics;
       metrics.textContent =
-        `${m.colours} màu · mồ côi ${m.orphanPct.toFixed(1)}% · cụm vụn ${m.tinyClusterPct.toFixed(1)}% · ` +
+        `${m.colours} colours · orphans ${m.orphanPct.toFixed(1)}% · tiny clusters ${m.tinyClusterPct.toFixed(1)}% · ` +
         `${Math.round(message.timings.total)} ms`;
       error.hidden = true;
       error.textContent = "";

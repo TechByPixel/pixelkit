@@ -2,7 +2,7 @@
   {
     "id": "hero-view-1",
     "file": "hero-view-1.png",
-    "label": "Hero, góc 1 (ảnh AI 1086×1448)",
+    "label": "Hero, view 1 (AI image, 1086×1448)",
     "kind": "character",
     "width": 1086,
     "height": 1448,
@@ -12,7 +12,7 @@
   {
     "id": "hero-view-2",
     "file": "hero-view-2.png",
-    "label": "Hero, góc 2",
+    "label": "Hero, view 2",
     "kind": "character",
     "width": 1086,
     "height": 1448,
@@ -22,7 +22,7 @@
   {
     "id": "hero-view-3",
     "file": "hero-view-3.png",
-    "label": "Hero, góc 3",
+    "label": "Hero, view 3",
     "kind": "character",
     "width": 1086,
     "height": 1448,
@@ -32,7 +32,7 @@
   {
     "id": "hero-view-4",
     "file": "hero-view-4.png",
-    "label": "Hero, góc 4",
+    "label": "Hero, view 4",
     "kind": "character",
     "width": 1086,
     "height": 1448,
@@ -42,7 +42,7 @@
   {
     "id": "hero-front",
     "file": "hero-front.png",
-    "label": "Hero, nhìn trước (566×757)",
+    "label": "Hero, front (566×757)",
     "kind": "character",
     "width": 566,
     "height": 757,
@@ -52,7 +52,7 @@
   {
     "id": "hero-left",
     "file": "hero-left.png",
-    "label": "Hero, nhìn trái",
+    "label": "Hero, left side",
     "kind": "character",
     "width": 471,
     "height": 763,
@@ -62,7 +62,7 @@
   {
     "id": "hero-right",
     "file": "hero-right.png",
-    "label": "Hero, nhìn phải",
+    "label": "Hero, right side",
     "kind": "character",
     "width": 350,
     "height": 763,
@@ -72,7 +72,7 @@
   {
     "id": "hero-back",
     "file": "hero-back.png",
-    "label": "Hero, nhìn sau",
+    "label": "Hero, back",
     "kind": "character",
     "width": 502,
     "height": 763,
@@ -82,7 +82,7 @@
   {
     "id": "axe",
     "file": "axe.png",
-    "label": "Rìu (1024×1536)",
+    "label": "Axe (1024×1536)",
     "kind": "item",
     "width": 1024,
     "height": 1536,
@@ -92,7 +92,7 @@
   {
     "id": "hero-portrait-crop",
     "file": "hero-portrait-crop.png",
-    "label": "Chân dung (cắt từ góc 1)",
+    "label": "Portrait (cropped from view 1)",
     "kind": "portrait",
     "width": 540,
     "height": 610,

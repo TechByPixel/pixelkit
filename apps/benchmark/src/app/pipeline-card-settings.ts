@@ -16,7 +16,7 @@ export function createPipelineCardSettings(preset: PipelineConfig, onChange: () 
   let config = clonePipeline(preset);
 
   const method = createSelect(
-    "Cách thu nhỏ",
+    "Downsampling",
     DOWNSAMPLE_METHODS.map((m) => ({ value: m.id, label: m.label })),
     config.downsample.method,
     (value) => {
@@ -28,7 +28,7 @@ export function createPipelineCardSettings(preset: PipelineConfig, onChange: () 
     },
   );
   const detailPower = createRange({
-    label: "Trọng số chi tiết λ",
+    label: "Detail weight λ",
     min: 0,
     max: 2,
     step: 0.1,
@@ -40,7 +40,7 @@ export function createPipelineCardSettings(preset: PipelineConfig, onChange: () 
     },
   });
   const outlineExpand = createRange({
-    label: "Nới nét (px)",
+    label: "Outline expansion (px)",
     min: 0,
     max: 1.5,
     step: 0.25,
@@ -52,7 +52,7 @@ export function createPipelineCardSettings(preset: PipelineConfig, onChange: () 
     },
   });
   const centroids = createRange({
-    label: "Số cụm k",
+    label: "Clusters k",
     min: 2,
     max: 4,
     step: 1,
@@ -71,7 +71,7 @@ export function createPipelineCardSettings(preset: PipelineConfig, onChange: () 
 
   const reset = document.createElement("button");
   reset.type = "button";
-  reset.textContent = "Đặt lại";
+  reset.textContent = "Reset";
   reset.addEventListener("click", () => {
     config = clonePipeline(preset);
     method.select.value = config.downsample.method;
