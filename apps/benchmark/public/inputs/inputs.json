@@ -1,0 +1,102 @@
+[
+  {
+    "id": "hero-view-1",
+    "file": "hero-view-1.png",
+    "label": "Hero, góc 1 (ảnh AI 1086×1448)",
+    "kind": "character",
+    "width": 1086,
+    "height": 1448,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-view-2",
+    "file": "hero-view-2.png",
+    "label": "Hero, góc 2",
+    "kind": "character",
+    "width": 1086,
+    "height": 1448,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-view-3",
+    "file": "hero-view-3.png",
+    "label": "Hero, góc 3",
+    "kind": "character",
+    "width": 1086,
+    "height": 1448,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-view-4",
+    "file": "hero-view-4.png",
+    "label": "Hero, góc 4",
+    "kind": "character",
+    "width": 1086,
+    "height": 1448,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-front",
+    "file": "hero-front.png",
+    "label": "Hero, nhìn trước (566×757)",
+    "kind": "character",
+    "width": 566,
+    "height": 757,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-left",
+    "file": "hero-left.png",
+    "label": "Hero, nhìn trái",
+    "kind": "character",
+    "width": 471,
+    "height": 763,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-right",
+    "file": "hero-right.png",
+    "label": "Hero, nhìn phải",
+    "kind": "character",
+    "width": 350,
+    "height": 763,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "hero-back",
+    "file": "hero-back.png",
+    "label": "Hero, nhìn sau",
+    "kind": "character",
+    "width": 502,
+    "height": 763,
+    "targetHeight": 128,
+    "colours": 48
+  },
+  {
+    "id": "axe",
+    "file": "axe.png",
+    "label": "Rìu (1024×1536)",
+    "kind": "item",
+    "width": 1024,
+    "height": 1536,
+    "targetHeight": 64,
+    "colours": 24
+  },
+  {
+    "id": "hero-portrait-crop",
+    "file": "hero-portrait-crop.png",
+    "label": "Chân dung (cắt từ góc 1)",
+    "kind": "portrait",
+    "width": 540,
+    "height": 610,
+    "targetHeight": 128,
+    "colours": 64
+  }
+]

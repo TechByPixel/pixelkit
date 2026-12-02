@@ -1,0 +1,23 @@
+{
+  "name": "benchmark",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive benchmark page and scripts that compare image-to-pixel-art pipelines on the same images.",
+  "scripts": {
+    "dev": "vite --port 3210 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "node --conditions=@techbypixel/source scripts/run-benchmark.ts && node --conditions=@techbypixel/source scripts/run-assumption-studies.ts"
+  },
+  "dependencies": {
+    "@techbypixel/pixelkit": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "fast-png": "^8.0.0",
+    "typescript": "7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "pixelkit-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "PixelKit: open-source tools for turning high-detail images into pixel art.",
+  "license": "MIT",
+  "scripts": {
+    "build": "pnpm --filter @techbypixel/pixelkit build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev": "pnpm --filter benchmark dev",
+    "bench": "pnpm --filter benchmark bench"
+  },
+  "packageManager": "pnpm@11.5.1"
+}

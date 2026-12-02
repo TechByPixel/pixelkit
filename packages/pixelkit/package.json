@@ -1,0 +1,57 @@
+{
+  "name": "@techbypixel/pixelkit",
+  "version": "0.1.0",
+  "description": "Turn high-detail images into clean pixel-art sprites: palette-first voting in OKLab, pixel cleanup, deterministic output, no dependencies.",
+  "keywords": [
+    "pixel-art",
+    "pixelate",
+    "pixelization",
+    "sprite",
+    "palette",
+    "color-quantization",
+    "oklab",
+    "gamedev",
+    "image-processing"
+  ],
+  "license": "MIT",
+  "author": "TechByPixel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechByPixel/pixelkit.git",
+    "directory": "packages/pixelkit"
+  },
+  "homepage": "https://github.com/TechByPixel/pixelkit/tree/main/packages/pixelkit#readme",
+  "bugs": "https://github.com/TechByPixel/pixelkit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@techbypixel/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepack": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

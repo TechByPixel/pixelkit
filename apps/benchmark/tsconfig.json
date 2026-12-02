@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "customConditions": ["@techbypixel/source"]
+  },
+  "include": ["src", "tests", "scripts", "vite.config.ts", "../../packages/pixelkit/test/test-images.ts"]
+}
